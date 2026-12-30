@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A 32-point obstruction to partitions by lifted affine scores in four dimensions},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\conv}{\operatorname{conv}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{A 32-point obstruction to partitions\\by lifted affine scores in four dimensions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A proposed rule for Borsuk partitions in four dimensions uses three
+contacts of the smallest enclosing ball and lifts two more score
+vectors off the contact hyperplane. It offers 100 choices of vectors,
+each with freely adjustable offsets. We construct a single 32-point set
+on which all 100 choices fail, even with arbitrary tie-breaking.
+Its diameter graph consists of 14 disjoint edges and four isolated
+vertices, so the set itself splits into two parts of smaller diameter.
+We give a proof for a range of radii and a rational example
+at radius $0.57$ with an exact verification program.
+\end{abstract}
+
+\section{The rule and the counterexample}
+Call an ordered list of vectors a \emph{frame}. For a frame $(n_i)$,
+choose real offsets $(w_i)$ and assign each point $x$ to any label maximizing
+\[
+                         \ip{n_i}{x}+w_i .
+\]
+One may choose the frame and the offsets after seeing the whole set.
+Ties may be resolved separately at every point. Say that a diameter-one
+set \emph{blocks} a frame if, for every choice of offsets, both ends of
+some unit edge have the same \emph{unique} maximizer.
+Thus no assignment by this frame gives all parts diameter less than one.
+
+In $\R^4$ write $H=e_4^\perp$, with $e_j$ the standard basis vectors.
+A contact is a point of the set on its smallest enclosing sphere.
+For four contacts $p_0,\ldots,p_3\in H$ put $Q=\{0,p_0,\ldots,p_3\}$.
+Consider the following two families.
+\begin{itemize}
+\item \textbf{100 frames.} Keep any three contacts and add
+$q_++\tfrac35e_4$ and $q_--\tfrac35e_4$, choosing $q_+,q_-$ independently in $Q$.
+\item \textbf{10 frames.} Keep all four contacts and add
+$q+\sigma\tfrac35e_4$ with $q\in Q$ and $\sigma\in\{-1,1\}$.
+\end{itemize}
+
+\begin{theorem}\label{thm:main}
+For each $1/4<r<1/3$ there is a set of 32 points of diameter one in
+$\R^4$ whose smallest enclosing ball is $\overline B(0,\sqrt r)$.
+Its only contacts are four affinely independent points in $H$ with
+zero in the relative interior of their convex hull.
+The same set blocks all 110 frames above.
+The unit edges form a perfect matching on the 28 noncontacts.
+The four contacts are isolated in the diameter graph.
+\end{theorem}
+
+The 100-frame question was left open in Sager611's
+\cite[Four-contact receipts]{rule}. The range of interest in
+\cite{system} is $0.31675<r<0.363$, so one can take $r=0.57^2$.
+The earlier 58-point example \cite{barrier} already blocks the ten
+frames and the four choices with $q_+=q_-=0$. A successful replacement
+using different bases for that example is reported in \cite{rule}.
+Here even independent choices of the two bases fail.
+Coloring opposite ends of each matching edge differently shows that
+the new set has a two-part partition of smaller diameter. Finiteness
+makes the inequality strict. The four-dimensional Borsuk problem
+remains open.
+
+The key to the point count is that the 110 frames draw on only 14
+vectors. We give each vector one unit edge and make it win both ends
+against every vector with which it can occur.
+
+\section{Making strict winners into unit edges}\label{sec:edge}
+The following observation is the direct implication of the
+fixed-frame criterion in \cite[Theorem KKM(iii)]{kkm}, also used
+in \cite{barrier}. Suppose that at some offsets $b_i$ every label $i$
+wins strictly at both ends of a unit edge assigned to it. At arbitrary
+offsets $w_i$, take a label maximizing $w_i-b_i$. Its margin over every rival at each endpoint can only increase or stay
+the same. Thus it still wins its edge strictly. This argument works for any number of labels.
+
+Consider a finite list of vectors $(n_i)$ from which frames are formed
+by taking subsets. Call $i,j$ \emph{rivals} if they occur together
+in some frame and $i\ne j$. We will need strict inequalities only
+between rivals. Write $E=e^\perp$ for a linear hyperplane in $\R^d$,
+where $|e|=1$.
+
+\begin{lemma}\label{lem:edge}
+Let all $n_i$ belong to $E$. Suppose $E=L\oplus B$ is an orthogonal
+decomposition and there are offsets $b_i$ and points $u_i\in L$,
+$v_i\in B$ satisfying
+\begin{equation}\label{eq:wins}
+ \ip{n_i-n_j}{z}+b_i-b_j>0
+ \qquad (z=u_i,v_i)
+\end{equation}
+for every ordered pair of rivals. Suppose the pairs $(u_i,v_i)$ are
+distinct and nonzero. Then there are points $X_i,Y_i$ arbitrarily
+close to $e/2,-e/2$, respectively, with the following properties.
+\begin{enumerate}
+\item The points are distinct. Their only unit edges are $X_iY_i$.
+Every other distance and every distance to either pole is less than one.
+\item At some common positive multiple of the offsets $b_i$, label $i$
+wins strictly against all its rivals at $X_i$ and $Y_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Take $0<\theta<1$ small enough that \eqref{eq:wins} still holds at
+$u_i-\theta v_i$ and $v_i-\theta u_i$. This mixing will give strict
+slack between different edges. For small $\lambda>0$ put
+\[
+\begin{aligned}
+ P_i&=(1+\theta)(|u_i|^2+\theta |v_i|^2),&
+ Q_i&=(1+\theta)(|v_i|^2+\theta |u_i|^2),\\
+ t_i&=\tfrac12(1-\lambda^2P_i),&
+ s_i&=\sqrt{1-\lambda^2(P_i+Q_i)}-t_i,\\
+ X_i&=\lambda(u_i-\theta v_i)+t_i e,&
+ Y_i&=\lambda(v_i-\theta u_i)-s_i e .
+\end{aligned}
+\]
+Offsets $\lambda b_i$ give the required strict wins since all vectors
+are orthogonal to $e$. Also $P_i+Q_i=(1+\theta)^2|u_i-v_i|^2$,
+so $|X_i-Y_i|=1$ exactly.
+
+For the distance check adjoin a dummy pair $u_*=v_*=0$, giving
+$X_*=e/2$ and $Y_*=-e/2$. Since
+$s_j=(1-\lambda^2 Q_j)/2+O(\lambda^4)$, orthogonality gives
+\[
+\begin{aligned}
+ |X_i-Y_j|^2
+ &= (t_i+s_j)^2+\lambda^2
+       \bigl(|u_i+\theta u_j|^2+|v_j+\theta v_i|^2\bigr)\\
+ &=1-\theta\lambda^2
+       \bigl(|u_i-u_j|^2+|v_i-v_j|^2\bigr)+O(\lambda^4).
+\end{aligned}
+\]
+The coefficient of $\lambda^2$ is strictly negative whenever $i\ne j$,
+including comparisons with the dummy pair. There are finitely many
+comparisons. Distances on the same side tend to zero.
+Coincident points on one side would give a unit distance between
+different pairs, and the two sides are disjoint for small $\lambda$.
+Discard the dummy pair.
+\end{proof}
+
+In particular, the points block all the frames under consideration.
+We can also combine finitely many applications of the lemma with the
+same $E$ and $e$, using different decompositions and offsets. Place
+each new matching sufficiently close to the poles. Every earlier point
+is distinct from the poles and strictly within unit distance of both,
+so all distances between different matchings can be kept in $(0,1)$.
+
+\section{Four contacts and fourteen edges}\label{sec:four}
+
+\paragraph{Temporary contacts.}
+Set $R=\sqrt r$. We will use two different hyperplanes. The contact
+hyperplane will be $H=e_4^\perp$. For the edges we take $E=e_3^\perp$,
+so that $E$ contains the lift direction $e_4$. Start with four points
+in $H\cap E$,
+\begin{equation}\label{eq:temps}
+ P_0,P_1=R(\pm\sqrt3/2,-1/2,0,0),\qquad
+ P_2,P_3=R(\pm c,\sqrt{1-c^2},0,0).
+\end{equation}
+For small $c>0$ they are distinct and all their mutual distances are
+less than one. Indeed, at $c=0$ they give an equilateral triangle of
+side $\sqrt3 R<1$ with one vertex repeated. The poles $\pm e_3/2$
+are strictly inside the ball of radius $R$ because $r>1/4$. Their
+squared distances to the $P_j$ are $1/4+r<1$.
+
+\paragraph{Giving each vector two strict wins.}
+Use the 14 vectors $n_i$ in the following array, with rivalry determined
+by the two families in Section~1 using the temporary contacts.
+\[
+ \begin{array}{ll}
+  \text{four contacts} & P_0,P_1,P_2,P_3,\\
+  \text{five upward lifts} & q+\tfrac35 e_4,\quad q\in\{0,P_0,P_1,P_2,P_3\},\\
+  \text{five downward lifts} & q-\tfrac35 e_4,\quad q\in\{0,P_0,P_1,P_2,P_3\}.
+ \end{array}
+\]
+No two upward lifts are rivals, and likewise for downward lifts.
+For each $i$ choose $D_i\in E$ with
+\begin{equation}\label{eq:weak}
+ \ip{D_i}{e_2}>0,\qquad
+ \ip{D_i}{n_i-n_j}\ge0\quad\text{for every rival }j .
+\end{equation}
+Here are the choices, including the reason for the weak inequality.
+\begin{itemize}
+\item For $P_0,P_1$ and their lifts use $\pm e_1+\eta e_2$,
+matching the sign of the first coordinate. The base is extreme in
+that signed first coordinate, so sufficiently small $\eta>0$ works.
+Vectors with the same base tie.
+\item For $P_2,P_3$ and their lifts use the base itself.
+All four contacts have the same norm.
+\item For the lifts of zero use $\pm e_4+\eta e_2$, matching the
+sign of the lift. Every rival has nonpositive component in the
+chosen signed $e_4$ direction, so small $\eta>0$ works.
+\end{itemize}
+Choose a unit vector $A\in E$ close enough to $e_2$ that
+$\ip{A}{D_i}>0$ for all $i$ and generic enough that
+$a_i=\ip{A}{n_i}$ are distinct. Only finitely many proper hyperplanes
+need be avoided. Put $d_i=D_i/\ip{A}{D_i}$ and choose $\varepsilon>0$
+such that $1-2\varepsilon a_i>0$ for every $i$. Set
+\[
+ L=\R A,\quad B=E\cap A^\perp,\quad b_i=a_i-\varepsilon a_i^2,
+ \quad
+ u_i=(2\varepsilon a_i-1)A,\qquad
+ v_i=(1-2\varepsilon a_i)(d_i-A).
+\]
+Then $u_i\in L$ are distinct and nonzero and $v_i\in B$.
+At $u_i$ the margin in \eqref{eq:wins} is
+$\varepsilon(a_i-a_j)^2$. Moving to $v_i$ adds
+$(1-2\varepsilon a_i)\ip{d_i}{n_i-n_j}\ge0$ by \eqref{eq:weak}.
+Lemma~\ref{lem:edge} now gives 14 unit edges. Choose them so close
+to the poles that their endpoints are strictly inside the ball of
+radius $R$ and at distances in $(0,1)$ from every $P_j$.
+
+\paragraph{Moving the contacts.}
+Keep the 28 endpoints fixed. Leave $p_0=P_0$, $p_1=P_1$ and put
+\begin{equation}\label{eq:move}
+ p_2,p_3=R(\pm c,\sqrt{1-c^2-\delta^2},\pm\delta,0),
+\end{equation}
+with matching signs and $\delta>0$ small. The two chord directions
+$p_0-p_1$ and $p_2-p_3$ are now independent and perpendicular to
+the line through the two midpoints. That line is the $e_2$ axis,
+and the midpoints lie on opposite sides of zero. Thus the four points
+are affinely independent in $H$ and have positive weights $\alpha_j$
+with $\sum\alpha_j=1$ and $\sum\alpha_j p_j=0$.
+Averaging squared distances gives $\sum_j\alpha_j|p_j-z|^2=r+|z|^2$ and proves that the original ball is the unique smallest enclosing ball.
+All distances involving the contacts remain strictly below one,
+and all strict wins persist at the same offsets, since there are only
+finitely many comparisons. The lift direction $e_4$ is now normal to
+the affine span of the contacts. The 28 endpoints and four contacts
+prove Theorem~\ref{thm:main}.
+
+\paragraph{An exact example.}
+The accompanying \texttt{verify.py} gives a rational instance with
+$R=57/100$. It varies the contacts slightly to keep them rational.
+In units of $R$ the first pair is $(\pm56,-33,0,0)/65$.
+For the second pair use $t=1/64$, $D=1+t^2+\xi^2$ and
+$(\pm2t,2-D,\pm2\xi,0)/D$, with $\xi=0$ initially and
+$\xi=10^{-10}$ finally. The program takes $A=(1,8,0,4)/9$,
+$\varepsilon=1/2$, $\theta=1/4000$ and $\lambda=1/2000$.
+For the first pair and their lifts it takes $D_i=\pm2e_1+e_2$,
+matching the sign of the first coordinate. For the second pair and
+their lifts it uses $D_i=e_2$, and for the lifts of zero it uses
+$D_i=e_2\pm e_4$, matching the lift sign. With the initial contacts
+it computes the offsets $\lambda b_i$ and $X_i$ as before and makes
+the chords rational by using
+\[
+              X_i-Y_i=\frac{2h+(1-|h|^2)e_3}{1+|h|^2},
+       \qquad h=\tfrac12\lambda(1+\theta)(u_i-v_i).
+\]
+Here $h\perp e_3$, so the chord has length one. All claims for this
+instance are checked directly, including the 496 pairwise distances
+and $110\cdot5\cdot4\cdot2=4400$ strict comparisons with the final
+contacts. At the supplied offsets each margin exceeds $3\cdot10^{-9}$.
+Every nonedge has squared length below $1-10^{-15}$.
+The general construction above is independent of the computation.
+
+\paragraph{Contributions and scope.}
+Siyuan Li organized this project and set its goals and review criteria.
+OpenAI Codex with GPT models developed the constructions and proofs,
+wrote the paper and verification program, and conducted the internal
+reviews. There has been no independent human verification.
+No claim of priority or of minimality of the 32-point example is made.
+
+\begin{thebibliography}{9}
+\bibitem{rule}
+Sager611,
+\href{https://github.com/Sager611/riemann/blob/88e6303c2ad28f8e8a725f2ae448793ba80cbdec/Borsuk/agents/borsuklift4/RULE.md}{\emph{Next rule: keep three contact normals, lift two scores independently}},
+GitHub repository \texttt{riemann}, revision \texttt{88e6303c}, consulted 30 December 2026.
+
+\bibitem{system}
+Sager611,
+\href{https://github.com/Sager611/riemann/blob/88e6303c2ad28f8e8a725f2ae448793ba80cbdec/Borsuk/agents/borsukcap4/SYSTEM.md}{\emph{Surviving rule: copy one contact into the free direction}},
+same repository and revision.
+
+\bibitem{barrier}
+Sager611,
+\href{https://github.com/Sager611/riemann/blob/88e6303c2ad28f8e8a725f2ae448793ba80cbdec/Borsuk/agents/borsuklift4/BARRIER.md}{\emph{One 58-point set defeats the ten lifted frames, even at unit distance}},
+same repository and revision.
+
+\bibitem{kkm}
+Sager611,
+\href{https://github.com/Sager611/riemann/blob/88e6303c2ad28f8e8a725f2ae448793ba80cbdec/Borsuk/agents/open5/KKM.md}{\emph{Theorem KKM --- fixed-frame rules with set-dependent offsets reduce to 10-point blocking sets}},
+same repository and revision.
+
+\end{thebibliography}
+\end{document}
