@@ -1,0 +1,752 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Matching obstructions to affine partitions and continuous lifts},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\conv}{\operatorname{conv}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{Matching obstructions to affine partitions\\and continuous lifts}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a hyperplane through the origin in $\R^d$, $d\ge4$.
+We construct one finite set of diameter one that defeats every
+partition by $d+1$ affine scores with distinct linear parts whose
+pairwise differences make sufficiently small angles with the
+hyperplane. The scores and all tie-breaking may depend on the set.
+The ratio of the longest difference to the shortest can be
+arbitrarily large. The unit edges form a perfect matching. We obtain uniformity
+even when several vectors approach one another at different rates
+by arranging a strict winning margin proportional to each difference.
+In four dimensions we also block two lifts from the convex hull
+of four contacts and their negatives, with arbitrary positive lift
+magnitudes.
+\end{abstract}
+
+\section{A uniform obstruction}
+For a frame of distinct vectors $(n_i)$ in $\R^d$, assign each point
+$x$ to any label maximizing $\ip{n_i}{x}+w_i$, using real offsets
+$w_i$ common to the whole set. We say that a diameter-one set
+\emph{blocks} the frame if for every choice of offsets some unit edge
+has the same unique maximizing label at both ends.
+
+\begin{theorem}\label{thm:unit}
+Let $d\ge4$ and let $e$ be a unit vector in $\R^d$. For every
+$\tau>0$ there exist $\eta>0$ and a finite set $X\subset\R^d$ of
+diameter one with the following properties.
+\begin{enumerate}
+\item Its unit edges form a perfect matching. Each edge has one
+endpoint within $\tau$ of $e/2$ and the other within $\tau$ of $-e/2$.
+\item The same $X$ blocks every frame of $d+1$ distinct vectors with
+\begin{equation}\label{eq:angle}
+       |\ip{n_i-n_j}{e}|\le\eta |n_i-n_j| \qquad(i\ne j).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+This covers every frame of $d+1$ distinct vectors in any translate
+of $E=e^\perp$. The original motivation is a rule for
+four-dimensional Borsuk partitions \cite{rule}. A companion paper
+\cite{short} gives 32 points blocking the 100 frames in that question.
+Here we allow continuously varying vectors. A contact is a point of
+a set on its smallest enclosing sphere.
+
+\begin{theorem}\label{thm:four}
+For each $1/4<r<1/3$ there is a finite set of diameter one in $\R^4$
+with smallest enclosing ball $\overline B(0,\sqrt r)$ and exactly
+four contacts $p_0,\ldots,p_3$. They span $H=e_4^\perp$ affinely
+and have zero in the relative interior of their convex hull.
+Put $Q=\conv\{\pm p_0,\ldots,\pm p_3\}$. The same set blocks all frames consisting of any three contacts and
+\[
+                  n_+=q_++s_+ e_4,\qquad n_-=q_--s_-e_4,
+                  \qquad q_\pm\in Q,\quad s_\pm>0.
+\]
+It also blocks the frames with all four contacts and either lift.
+In the diameter graph the contacts are isolated and the remaining
+vertices induce a perfect matching.
+\end{theorem}
+
+The bases and magnitudes vary independently. Neither magnitude has
+a positive lower bound, and both can tend to zero. The point count in
+\cite{short} does not carry over. Our sets admit a partition into
+two parts of smaller diameter by separating the ends of each edge.
+The four-dimensional Borsuk problem remains open.
+
+\section{Winning on two orthogonal subspaces}\label{sec:margin}
+Given a finite list of vectors in $E$, we want two points for each
+label, one on a line and one in its orthogonal complement in $E$.
+Both must win against all rivals using the \emph{same} offsets.
+A lower bound for the margins relative to the lengths of the
+differences will later let us use finitely many choices of the points.
+
+\begin{lemma}\label{lem:rel}
+Let $\dim E=k\ge3$. There is an $M\ge1$ depending only on $k$ with
+the following property. For any $k+2$ distinct vectors $n_i\in E$,
+one can choose a unit vector $A\in E$, offsets $w_i$ and points
+$u_i\in\R A$, $v_i\in B=E\cap A^\perp$ of norm at most $M$ such that
+\begin{equation}\label{eq:margin}
+ \ip{n_i-n_j}{z}+w_i-w_j\ \ge\ |n_i-n_j|/M
+ \qquad (i\ne j,\ z=u_i,v_i).
+\end{equation}
+\end{lemma}
+
+Suppose otherwise. For each positive integer $M$ choose a violating
+frame. We work along subsequences, suppressing the sequence index.
+We will find fixed $A,u_i,v_i$ and offsets allowed to vary with the
+frame such that all margins divided by $|n_i-n_j|$ have a common
+positive lower bound on a tail. This contradicts the choice of frames.
+
+\paragraph{Limits and clusters.}
+Pass to a subsequence on which every unit difference
+\[
+                D_{ij}=\lim\frac{n_i-n_j}{|n_i-n_j|}
+\]
+exists. Also, for each subset of at least two labels, translate its
+first vector to zero and divide by the diameter of the subset.
+We may assume that the resulting positions converge for every subset,
+by compactness and finiteness. Within the subset under consideration,
+group labels at the same limit position into a \emph{cluster}.
+The limiting diameter is one, so there are at least two clusters.
+Across clusters the unit differences are the normalized differences
+of their limit positions. The diameter of one cluster divided by any
+distance between clusters tends to zero. For any $m$ labels their
+internal $D_{ij}$ span at most $m-1$ dimensions, by passing the
+vanishing minors to the limit.
+
+\paragraph{Wins on a line.}
+Choose $A$ to avoid the hyperplanes orthogonal to $D_{ij}$ and
+all proper subspaces of $E$ spanned by any subset of the $D_{ij}$.
+These finitely many conditions can be met in any open patch of the
+unit sphere. We will specify the patch below. The projections
+$a_i=\ip{A}{n_i}$ then have a fixed eventual order and for some $c>0$
+\[
+                       |a_i-a_j|\ge c|n_i-n_j|.
+\]
+Each cluster is a consecutive block in the order on its parent subset.
+Indeed its projected diameter is negligible compared with each
+projected separation from outside the cluster.
+
+Number the labels in increasing projection order. For any fixed
+$b_1<\dots<b_m$ set $u_i=b_iA$ and choose offsets recursively by
+\begin{equation}\label{eq:mid}
+        w_i-w_{i+1}=(a_{i+1}-a_i)(b_i+b_{i+1})/2 .
+\end{equation}
+For $i<j$ the quotient $(w_i-w_j)/(a_j-a_i)$ is the average of
+the intervening midpoints of adjacent $b$'s, weighted by the adjacent
+projection gaps. It lies between $b_i$ and $b_j$ with a gap at either
+end of at least half the smallest adjacent $b$-spacing. Hence each
+$u_i$ gives the required positive relative margins and
+\begin{equation}\label{eq:b}
+                 |w_i-w_j|\le \max_\ell |b_\ell|\,|n_i-n_j|.
+\end{equation}
+Within a consecutive block the offset differences depend only on that block.
+
+\paragraph{Wins in $B$.}
+For any fixed choice of the $b_i$, either of the following tests
+suffices to handle a label $i$, considering only rivals in the
+current subset.
+\begin{itemize}
+\item \emph{Copying.} If $V_i=\operatorname{span}\{D_{ij}:j\ne i\}$
+is proper in $E$, let $z$ be the projection of $A$ onto $E\cap V_i^\perp$.
+By our choice of $A$, $z\ne0$. Set $v_i=b_i(A-z/|z|^2)$.
+Then $v_i\in B$ and $\ip{v_i-u_i}{D_{ij}}=0$, so the relative
+margins change by $o(1)$.
+\item \emph{Exposure.} If some $v\in B$ satisfies
+$\ip{v}{D_{ij}}>0$ for every rival, take $v_i$ to be a sufficiently
+large positive multiple of $v$, using \eqref{eq:b}. Strict exposure
+persists for nearby $A$ by projecting $v$ into the new $B$.
+\end{itemize}
+
+\paragraph{Joining one cluster to the rest.}
+Suppose a cluster $C$ has already been handled internally with this
+$A$ and \eqref{eq:mid}, and every outside label passes one of the
+two tests against the entire current subset. We can complete the
+construction. Multiply the $b_i,v_i$ inside $C$ by a common small
+positive constant so that $|b_i|<1/3$ and $|v_i|<c/8$.
+The internal margins scale by the same factor. A singleton may take
+$b_i=0$, $v_i=0$. Assign increasing integers at most $-1$ before
+$C$ and at least $1$ after it, and use \eqref{eq:mid} throughout.
+
+For $i\in C$ and $j$ after $C$, the midpoint average from $i$ to $j$
+puts weight $o(1)$ on intervals wholly inside $C$, since their total
+projected length is at most its diameter. Other midpoints are at
+least $1/3$. Thus $w_i-w_j\ge(c/4)|n_i-n_j|$ eventually.
+Reversing the order and signs gives the same inequality for $j$
+before $C$. The chosen $v_i$ therefore beats every outside rival
+with relative margin at least $c/8$. Apply the two tests as appropriate
+to the outside labels.
+
+\section{Choosing a common axis}\label{sec:axis}
+We finish Lemma~\ref{lem:rel} by checking the possible cluster sizes.
+If each label passes a test, any increasing sequence of $b_i$ works.
+When we require exposure, we choose a preliminary direction and then
+perturb it to meet all genericity conditions in Section~\ref{sec:margin}.
+Copying needs only those genericity conditions.
+
+\paragraph{At most $k+1$ labels.}
+For at most $k$ labels all pass by copying. If there are $k+1$
+and a cluster $C$ has at least two labels, we can handle $C$ internally
+by copying. Each outside label sees at most $k-1$ distinct directions,
+since the directions to $C$ coincide. Join $C$ to the rest.
+
+If the $k+1$ limiting positions are all distinct, copying works
+unless they form a full-dimensional simplex $z_1,\ldots,z_{k+1}$.
+In that case take the preliminary $A$ parallel to
+$z_1+z_2-z_3-z_4$. The projected simplex in $B$ has a unique
+affine dependence up to scale, with two positive and two negative
+coefficients. No projected point is a convex combination of the
+others, as that would give a dependence with just one coefficient
+on one side. Hence every label passes by exposure.
+
+\paragraph{All $k+2$ positions distinct.}
+If the limiting positions fail to span $E$ affinely, copy all labels.
+Otherwise there is a unique affine dependence up to scale. At least
+three coefficients are nonzero, so choose two of the same sign at
+positions $D,F$. Deleting either leaves an affinely independent set.
+Deleting both leaves $k$ vertices $S$ of a simplex in an affine
+hyperplane $J\subset E$. Taking signed heights above $J$ in the
+dependence shows that $D,F$ are on opposite sides. Write $z$ for
+the intersection of the segment $[D,F]$ with $J$.
+
+Take $y$ in the relative interior of $\conv S$ such that $y-z$ is
+nonzero and parallel to no difference of two positions.
+This excludes only finitely many lines in $J$, whose dimension is
+$k-1\ge2$. Project orthogonally along $y-z$, writing $\pi$ for
+the projection. All images are distinct, the base $\conv\pi S$ has
+dimension $k-2$, and $\pi z=\pi y$ is in its relative interior
+by the positive barycentric coordinates of $y$. The two apices
+$\pi D,\pi F$ are exposed by the signed height and its negative.
+To expose a base vertex, take an affine function on the span of the
+base with a strict maximum at that vertex. Extend it by adjusting
+the coefficient of height so that it has equal values at the two
+apices. This common value is its value at $\pi z$, strictly below
+the maximum. Thus the base contributes at least $k-1$ further
+exposed labels. Choose $k+1$ exposed labels and join the remaining
+singleton to them using Section~\ref{sec:margin}.
+
+For $k=3$, the existence of a planar shadow with at least four
+vertices also follows from the nonexistence of 3-equiprojective
+polyhedra \cite[Theorem~2]{hasan}.
+
+\paragraph{At least three labels in a cluster.}
+Suppose that among $k+2$ labels some cluster has size $m\ge3$.
+Then $m\le k+1$. First use the argument for at most $k+1$ labels
+inside that cluster, with its own normalization. Each outside label
+sees at most $k+1-(m-1)\le k-1$ distinct directions. Copy outside
+and join the cluster.
+
+\paragraph{Only singletons and pairs.}
+Let $t\ge1$ be the number of two-label clusters. For $t\ge3$
+each label sees at least two repetitions outside its own cluster,
+so copying always works. For $t=1$ use the pair as the central
+cluster. Inside it copying works. Each other label sees just the
+directions from one of $k+1$ distinct positions to the rest.
+Use the simplex projection or the lower rank argument above.
+
+For $t=2$ there are $k$ distinct positions $z_i$. Let $W$ be the
+span of their differences. Singletons pass by copying.
+Each member of a pair sees, besides directions in $W$, just one
+internal direction. Thus copying also works when $\dim W\le k-2$,
+or when the internal direction lies in $W$.
+
+Suppose then that $\dim W=k-1$. The positions form a simplex in
+their affine span. Choose $\alpha_i$ summing to zero, positive
+at the two positions of pairs and negative elsewhere, and take
+the preliminary $A$ parallel to $\sum_i\alpha_i z_i$.
+On projection the unique affine dependence up to scale has
+coefficients $\alpha_i$. Each of the two positive positions
+projects to an exposed vertex, since it cannot be the sole
+coefficient of its sign. This holds also for $k=3$ when the
+third position projects between the two.
+
+For a member of a pair whose internal direction is outside $W$,
+take a vector in $B$ exposing its position against the other positions.
+Since $A\in W$, we can add a vector of $W^\perp\cap E\subset B$
+to obtain a positive inner product with the internal direction as
+well, without changing any comparison across clusters. Do this
+separately for each member. Perturb $A$ as above and copy any
+remaining labels.
+
+This exhausts the cases. Along our subsequence, eventually
+$|u_i|,|v_i|\le M$ and all relative margins exceed $1/M$. This contradiction
+proves Lemma~\ref{lem:rel}.\hfill$\square$
+
+\section{Realizing all frames by one matching}
+\begin{proof}[Proof of Theorem~\ref{thm:unit}]
+Apply Lemma~\ref{lem:rel} with $k=d-1$. Take a finite net of the
+tuples $(u_i,v_i)_{i=1}^{d+1}$ of norm at most $M$ in each entry
+arising from any of the allowed orthogonal decompositions.
+Take the centers from this bounded set, using maximum entrywise
+error less than $1/(8M)$. Within each center perturb the $u_i$
+along its line by less than $1/(8M)$ to make them distinct and
+nonzero. These centers record positions only. For every frame in
+$E$ the offsets from Lemma~\ref{lem:rel} still give relative margins
+at least $3/(4M)$ at some center.
+
+We recall the edge construction of \cite[Lemma~2]{short}.
+For each center, take $\theta>0$ so small that replacing
+$u_i,v_i$ by $u_i-\theta v_i,v_i-\theta u_i$ moves each point
+less than $1/(4M)$. For small $\lambda>0$ set
+\[
+\begin{aligned}
+ P_i&=(1+\theta)(|u_i|^2+\theta|v_i|^2),&
+ Q_i&=(1+\theta)(|v_i|^2+\theta|u_i|^2),\\
+ t_i&=(1-\lambda^2P_i)/2,&
+ s_i&=\sqrt{1-\lambda^2(P_i+Q_i)}-t_i,\\
+ X_i&=\lambda(u_i-\theta v_i)+t_i e,&
+ Y_i&=\lambda(v_i-\theta u_i)-s_i e.
+\end{aligned}
+\]
+Orthogonality gives $|X_i-Y_i|=1$ exactly. Since
+$s_j=(1-\lambda^2Q_j)/2+O(\lambda^4)$, expansion gives
+\[
+ |X_i-Y_j|^2=1-\theta\lambda^2
+       \bigl(|u_i-u_j|^2+|v_i-v_j|^2\bigr)+O(\lambda^4).
+\]
+
+This applies also to comparisons with a dummy pair $u_*=v_*=0$,
+whose images are the poles $\pm e/2$. Thus points from different
+pairs are strictly within unit distance of one another and of the
+poles for small $\lambda$, since same-side distances tend to zero.
+No coincidence is possible, as it would give a unit distance between
+different pairs. Place the finitely many matchings successively,
+each so close to the poles that it is disjoint from all earlier
+matchings and all distances to earlier points are below one.
+This is possible because every earlier endpoint is distinct
+from the poles and strictly within unit distance of both.
+We can meet the prescribed $\tau$ throughout.
+
+Let $\lambda_*$ be the least scale used and $C=\max_{x\in X}|x|$.
+Choose $0<\eta\le1/2$ with $C\eta<\lambda_*/(4M)$.
+Project any frame satisfying \eqref{eq:angle} into $E$.
+Each difference retains at least half its length.
+For the corresponding net center, use its scale $\lambda$ to
+multiply the offsets of the projected frame. Mixing the points
+costs at most $1/(4M)$ in relative margin. The margins
+at the actual endpoints for the projected frame are therefore at
+least $\lambda_*|n_i-n_j|/(4M)$. Restoring the omitted components
+costs at most $C\eta|n_i-n_j|$. Thus each label strictly wins both
+ends of its own edge. Under arbitrary replacement offsets a label
+of largest increase still wins its edge strictly, by the direct
+implication of \cite[Theorem KKM(iii)]{kkm}.
+\end{proof}
+
+\section{The four-contact problem}\label{sec:contact}
+
+We prove Theorem~\ref{thm:four}. The two lifts can approach the same
+base much faster than the contacts approach a plane. Their difference
+can then point nearly perpendicular to $E$. We will use
+Theorem~\ref{thm:unit} for the other frames and reserve a second
+matching for this exceptional case.
+
+\paragraph{The geometry.}
+Write $L=\operatorname{span}(e_1,e_2)$, $F=L^\perp$,
+$E=e_3^\perp$ and let $C$ be the circle of radius $1/2$ centered
+at zero in $F$. With $R=\sqrt r$ take
+\begin{equation}\label{eq:contacts}
+ p_0,p_1=R(\pm\sqrt3/2,-1/2,0,0),\qquad
+ p_2,p_3=R(\pm c,\sqrt{1-c^2-\delta^2},\pm\delta,0)
+\end{equation}
+with matching signs. Let $P_j$ be their values at $\delta=0$.
+At $c=\delta=0$ the points give a triangle of side $\sqrt3R<1$
+with one vertex repeated. Fix small $c>0$ so the $P_j$ are distinct,
+have no antipodal pair and still have mutual distances below one.
+They lie on a circle in $L$. Every point of $C$ has norm $1/2<R$
+and squared distance $1/4+r<1$ from every $P_j$.
+These strict bounds persist in a small neighborhood of $C$ for
+all sufficiently small $\delta>0$.
+
+For any such positive $\delta$ the two chords $p_0p_1$ and $p_2p_3$
+have independent directions orthogonal to their line of midpoints.
+Those midpoints straddle zero. Hence the contacts span $H$ affinely
+and have positive weights summing to one with weighted mean zero.
+Averaging squared distances to any center $z$ gives $r+|z|^2$,
+so adjoining interior points keeps the same unique smallest ball.
+
+\paragraph{A sufficient test.}
+Call the three retained contact labels horizontal. Work within a
+single set of diameter one. Suppose some
+baseline offsets give each horizontal label a unit edge on which
+it wins strictly at both ends. Suppose further that we have a finite
+set $Z$ on which both lifts beat all horizontal labels strictly,
+and with the property
+\begin{equation}\label{eq:cut}
+ \text{every affine hyperplane leaves some unit edge of $Z$
+ strictly on one side.}
+\end{equation}
+Then the frame is blocked. At any new offsets, choose a label with
+largest increase among all five. If horizontal, it retains its edge.
+If it is a lift, it still beats all horizontal labels on $Z$.
+The two lifts have distinct vectors, so their equality
+hyperplane leaves both ends of some unit edge strictly on the same
+side. That edge has a common strict winner.
+
+\paragraph{Which frames need the test?}
+Fix any $\eta>0$ for the moment. Suppose $\delta\downarrow0$
+along a sequence of frames violating \eqref{eq:angle} with $e=e_3$,
+and fix the retained indices along a subsequence.
+Contact differences satisfy \eqref{eq:angle} eventually.
+For a base $q\in Q$ and a retained $p_i$, write $q$ as a convex
+combination of the eight signed generators $\pm p_j$ of $Q$, with weight $\beta_i$
+on $p_i$. Uniformly for small $\delta$,
+\[
+ |(q-p_i)_3|\le2R\delta(1-\beta_i),\qquad
+ |\operatorname{proj}_L(q-p_i)|\ge c_0(1-\beta_i)
+\]
+for some $c_0>0$. Indeed, at $\delta=0$ the generating points are
+distinct on a circle, so each has positive distance from the convex
+hull of the others. Thus the difference between a lift and a retained
+contact also satisfies \eqref{eq:angle} eventually.
+
+Hence both lifts are present and $D=|n_+-n_-|$ satisfies
+\[
+       s_++s_-\le D,\qquad
+       \eta D<|(n_+-n_-)_3|\le 2R\delta .
+\]
+Both lifts tend along a subsequence to the same point $q$ in the
+limiting base hull $Q_0=\conv\{\pm P_0,\ldots,\pm P_3\}$. For each horizontal label put
+\[
+ b_{i\sigma}=|p_i-n_\sigma|,\qquad a_i=(b_{i+}+b_{i-})/2,\qquad
+ D_{i\sigma}=\frac{p_i-n_\sigma}{b_{i\sigma}},\qquad
+ \rho_{i\sigma}=\frac{a_i}{b_{i\sigma}} .
+\]
+The above estimates give
+$\eta D<(2R\delta/c_0)(b_{i+}+b_{i-})$. Thus $D=o(a_i)$
+even when $a_i$ tends to zero. Since $|b_{i+}-b_{i-}|\le D$,
+both ratios $\rho_{i\sigma}$ tend to one. The two unit vectors
+$D_{i\sigma}$ differ by $o(1)$, and their third and fourth components
+tend to zero by the bounds on base differences and on $s_++s_-$.
+Passing to limits gives data
+\begin{equation}\label{eq:data}
+  q\in Q_0,\quad a_i=|P_i-q|,\quad d_i\in L,\quad
+  |d_i|=1,\quad a_i d_i=P_i-q ,
+\end{equation}
+where $a_i$ now denotes its limiting value and $d_i$ is the common
+limit of $D_{i+},D_{i-}$. In particular if $P_i=q$, we allow any
+unit vector in $L$ for $d_i$. This enlarged set of data, including
+all choices of retained indices, is compact and independent of $\eta$.
+
+\section{Edges for the horizontal labels}\label{sec:horizontal}
+Give the lifts zero offsets and the horizontal labels offsets
+$-c_i a_i$, with $c_i>0$. The margin over lift $\sigma$, divided by
+$b_{i\sigma}$, is exactly
+$\ip{D_{i\sigma}}{x}-c_i\rho_{i\sigma}$.
+Thus at the limit we can work with the strict inequalities
+\begin{equation}\label{eq:tests}
+ \ip{d_i}{x}>c_i,\qquad
+ \ip{P_i-P_j}{x}-c_i a_i+c_j a_j>0
+ \quad(j\ne i\ \text{horizontal})
+\end{equation}
+for the ends of the edge assigned to $i$.
+This formulation still works when the limiting $a_i$ vanishes.
+On $C$ the first inequality is strictly reversed, with margin $c_i$.
+
+\paragraph{An order of insertion.}
+Start with $q$ in the plane $L$ and insert the three retained positions
+$P_i$ one at a time. If one equals $q$, insert it first.
+For each other insertion we want the interior angle at the new vertex
+of the current convex hull to be acute, counting a segment endpoint
+as angle zero. This is possible except for finitely many data
+\eqref{eq:data} described below.
+
+To find the order work backwards. With just $q$ and two distinct
+retained points, we can remove an acute retained vertex, since a
+triangle has two acute angles, and in the collinear case a distinct
+$q$ lies between the two points. For three retained points and a
+distinct $q$, each retained point is a vertex since it is on the
+circumcircle. If the hull is triangular we can again remove an acute
+retained vertex. In a strict quadrilateral $q,U,V,W$ in cyclic
+order we have
+\[
+                    \angle UqW+\angle UVW\ge\pi .
+\]
+
+Indeed extend the ray from $U$ through $q$ to the circle at $q'$.
+Then $\angle UqW\ge\angle Uq'W$ by the exterior angle theorem,
+strictly if $q$ is interior to the disk, and $U,q',W,V$ lie on
+the circle with $q'$ and $V$ on opposite sides of $UW$.
+If neither $U$ nor $W$ is acute, both are right angles and $q=-V$.
+This leaves finitely many exceptions, since $q$ is then distinct
+from each retained point and the $d_i$ are determined.
+
+\paragraph{Acute insertions.}
+For every datum with the desired order we can choose $c_i$ and
+two equal-length vectors $u_i,v_i\in L$ with $\ip{u_i}{v_i}<0$ satisfying
+\eqref{eq:tests} at both vectors. Proceed in the insertion order.
+If $P_i=q$, take $c_i=1$ and two unit vectors making an obtuse angle
+in the open half-plane $\ip{d_i}{x}>0$. Enlarge both equally to make
+the first inequality hold. At each subsequent insertion, or at the
+first if $P_i\ne q$, we have $a_i>0$. Choose $c_i$ large enough
+that label $i$ loses to each earlier label at both of its chosen
+points. The cone of directions strictly exposing $P_i$ against $q$
+and the earlier positions has angular width greater than $\pi/2$,
+by the acute angle condition. Choose two unit vectors in that cone making an
+obtuse angle and scale both equally until they give both strict wins
+against the lifts and all earlier labels. This proves the claim.
+
+\paragraph{Turning a planar pair into a unit edge.}
+Here is one formula for both the acute and the right-angle cases.
+For $u,v\in L$ of the same small norm $\alpha>0$ suppose
+\begin{equation}\label{eq:right}
+              \ip{u}{v}<(1-\sqrt{1-\alpha^2})^2 .
+\end{equation}
+Choose a unit direction $h\in F$. Then
+\[
+             x=u+bh,\quad y=v-bh,\qquad
+             b=\tfrac12\sqrt{1-|u-v|^2}
+\]
+give a unit edge, and each endpoint is strictly within unit distance
+of every point of $C$. Indeed, at $b_0=\sqrt{1-\alpha^2}-1/2$
+the maximum squared distance to $C$ is
+$\alpha^2+(b_0+1/2)^2=1$, while
+\[
+ |u-v|^2+4b_0^2
+       =1-2\ip{u}{v}+2(1-\sqrt{1-\alpha^2})^2>1.
+\]
+Thus $0<b<b_0$. The points approach $\pm h/2$ as $\alpha\to0$.
+For an acute insertion we can use $u=\lambda u_i,v=\lambda v_i$
+for any sufficiently small $\lambda>0$. Multiplying all $c_i$
+in the same construction by $\lambda$ preserves \eqref{eq:tests},
+since the effective directions there are in $L$.
+
+\paragraph{The right-angle exceptions.}
+Handle these finitely many data first. In the quadrilateral above
+take $U$ last. The directions strictly exposing $U$ against $q,V,W$
+form an open right angle. For any small $\alpha>0$ choose two vectors
+in this cone with norm $\alpha$ close enough to the two bounding rays
+that \eqref{eq:right} holds. The right side of \eqref{eq:right} is
+positive, even though it is only of order $\alpha^4$.
+Use the resulting edge for $U$. Take $c_U>0$ sufficiently small
+so that $U$ still wins at both ends with offset $-c_Ua_U$, temporarily
+giving the other labels zero offsets. Here $a_U=|U-q|>0$.
+
+For $V,W$ use the acute construction ignoring $U$, then scale the
+two pairs and their $c_i$ down together. They still beat each other
+at their respective edges and beat the lifts. At these endpoints
+their scores approach zero, whereas $U$ has a fixed negative limiting
+score. Thus both labels also beat $U$ on their own edges.
+The new negative offsets for $V,W$ only improve the margins at the
+edge for $U$.
+
+Use different, pairwise nonparallel directions $h$, none parallel
+to $e_3$, for the finitely many edges just specified.
+They can all be taken as close as desired to the corresponding
+antipodal pairs on $C$. Different limiting pairs have all cross
+distances in $(0,1)$, so the same holds for the actual edges.
+By construction their endpoints lie outside $C$ and strictly within
+unit distance of every point of $C$.
+
+\paragraph{A finite collection.}
+The strict tests on the placed edges hold on relative neighborhoods
+of the exceptional data. The compact remainder of \eqref{eq:data}
+has a finite cover by the strict tests from acute insertions, still
+at the planar stage. Choose distinct new directions up to sign,
+avoiding $e_3$ and all earlier directions, and use a sufficiently
+small common scale for these new constructions. Every earlier
+endpoint lies strictly within unit distance of the entire circle,
+so we can keep all cross distances in $(0,1)$. Shrinking each acute
+construction preserves all data it covered. All edges can be made
+to satisfy the radius and contact bounds of Section~\ref{sec:contact}.
+
+Consequently we have finitely many triples of unit edges, each with
+its own positive $c_i$ (including any scaling), covering the compact
+set of limiting data. The union is a matching. Choose an open
+neighborhood $\mathcal U$ of $C$, still satisfying the same radius
+and contact bounds, disjoint from every endpoint and strictly within
+unit distance of them all. We can also require that both lifts win
+against all horizontal labels on $\mathcal U$ in the limiting
+comparisons for every triple. Indeed, $\ip{d_i}{x}-c_i=-c_i$ on
+$C$ and the finitely many $c_i$ have positive minimum.
+
+\section{Every hyperplane misses an edge}\label{sec:cut}
+We need a finite matching in $\mathcal U$ with
+property \eqref{eq:cut}. We also require all its points to be
+strictly within unit distance of both poles $\pm e_3/2$.
+
+\paragraph{Five odd cycles.}
+Take five planes very close to $F$, pairwise intersecting only at
+zero and none containing $e_3$. For instance use the graphs of five
+distinct small positive multiples of an isometry $F\to L$.
+Their circles of radius $1/2$ centered at zero lie in $\mathcal U$.
+Distinct circles have no common or antipodal points and avoid the
+poles. Hence all distances between different circles and from these
+circles to the poles are strictly between zero and one.
+For comparison, Tolmachev's rotated simplex blocks
+\cite[Section~4, (11)--(13)]{tol} put unit equilateral triangles
+in a family of planes of this type.
+
+In each plane take a regular polygon centered at zero with the same
+large odd number $N$ of vertices and radius
+$1/(2\cos(\pi/(2N)))$. Its longest chords have length one and
+give an odd cycle of step $(N-1)/2$. For sufficiently large $N$,
+all the strict conditions just imposed still hold.
+After small independent rotations of the five polygons in $\R^4$,
+we can also require that any five vertices, one from each polygon,
+be affinely independent. Indeed for a fixed selection, the five
+points can move independently on small spherical patches. No patch
+lies in a proper affine subspace, so one can choose the points
+successively outside the previous affine span. Thus each condition
+is open dense in the product of rotation neighborhoods, and there
+are only finitely many conditions.
+
+If a hyperplane leaves no edge strictly on one side, it must pass
+through a vertex of each odd cycle. Otherwise its two sides would
+two-color that cycle. This contradicts affine independence.
+The property persists when we perturb edge endpoints independently,
+even when a shared vertex splits into separate copies. In fact,
+for unit $n$ and $|t|\le2$ the continuous function
+\[
+ \max_{xy\ {\rm an\ edge}}
+ \left(\left|\ip{n}{(x+y)/2}-t\right|-\tfrac12|\ip{n}{x-y}|\right)
+\]
+is positive and hence bounded away from zero on this compact
+parameter set. For larger $|t|$ the conclusion is automatic for
+small perturbations.
+
+\paragraph{Splitting the edges.}
+Replace each unit edge $xy$ by a separate pair
+\[
+          x'=(1-\epsilon)x+\epsilon(x-y)/2,\qquad
+          y'=(1-\epsilon)y+\epsilon(y-x)/2.
+\]
+Its difference remains $x-y$. Distinct unit edges of a diameter-one
+set cannot be parallel. Otherwise, orient them equally and let
+$m_1,m_2$ be their midpoints. The two opposite cross-distances
+have mean square $1+|m_1-m_2|^2>1$.
+Consequently two new endpoints from different edges are at distance
+strictly less than one. The triangle inequality bounds it by $1-\epsilon$
+plus $\epsilon$ times the distance of two nonantipodal points of
+norm $1/2$. They also cannot coincide, since that would yield a unit
+cross-distance. For sufficiently small $\epsilon>0$ the new endpoint
+set $Z$ has all required strict properties and its diameter graph
+is a perfect matching.
+
+\paragraph{The order of choices.}
+Our horizontal edges and $Z$ were chosen independently of $\eta$.
+Their endpoints are distinct from the poles and strictly within
+unit distance of both. Now choose $\tau>0$ small enough that
+a matching as in Theorem~\ref{thm:unit} with $e=e_3$ will lie in
+$\mathcal U$ and have distances in $(0,1)$ to all of $Z$ and the
+horizontal endpoints. Apply that theorem, fixing $\eta>0$. Finally
+move the contacts by choosing $\delta>0$ in \eqref{eq:contacts}.
+
+If arbitrarily small positive $\delta$ allow an unblocked frame, take a sequence tending to zero. Such frames violate
+\eqref{eq:angle}, so pass to limiting data \eqref{eq:data} and
+choose one of the covering triples. Use its $c_i$ with the actual
+$a_i$ to set the horizontal offsets $-c_i a_i$, leaving zero offsets
+for the lifts. On each assigned edge, the horizontal label's
+normalized margins over the lifts and its margins over the other
+horizontal labels converge to the positive margins in \eqref{eq:tests}.
+On $Z$ each horizontal label's normalized margins over both lifts
+converge to strictly negative values. Thus the test of
+Section~\ref{sec:contact} applies eventually, a contradiction.
+This proves Theorem~\ref{thm:four}.\hfill$\square$
+
+\paragraph{Why the additional matching matters.}
+On the matching near the poles alone, with $\tau<1/4$, every edge
+has ends of opposite third-coordinate sign and $|x_3|>|x_4|$.
+The four contacts enclose $\pm a e_3$ in their convex hull for some
+$a>0$. Taking these bases and equal slopes $0<s<a$ makes the score
+difference $2ax_3+2sx_4$ separate every such edge. Raising both
+offsets equally suppresses the other labels on this finite set.
+This explains why a second construction was needed when the two
+slopes can simultaneously approach zero.
+
+\section{Preserving the contacts under completion}
+The obstructions above depend only on the points whose scores are
+compared and on the allowed vectors. For the lifted rule, passing to
+a larger set could introduce new choices of contacts. This can be
+prevented.
+
+\begin{lemma}\label{lem:completion}
+Let $X\subset\R^d$ be compact of diameter one, contained in
+$\overline B(0,R)$ with $1/2<R<1$. There is a convex body $W$ of
+constant width one with $X\subset W\subset\overline B(0,R)$ and
+\[
+           W\cap\partial B(0,R)=X\cap\partial B(0,R).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $K=\overline B(0,1/2)\cap\bigcap_{x\in X}\overline B(x,1)$.
+Then $K$ contains $\overline B(0,1-R)$, and $X\cup K$ has diameter
+one. Its convex hull is a convex body of diameter one, so
+P\'al's completion theorem \cite[Theorem~7.2.2]{pal} gives a
+containing body $W$ of constant width one. The inner ball forces
+$W\subset\overline B(0,R)$. For any unit $u$ with $Ru\notin X$,
+the point $y=-(1-R)u$ is in the interior of $K$. Indeed $|y|<1/2$
+and $|y-x|\le1$ can be an equality only for $x=Ru$, so compactness
+gives strict slack for this $u$. Some $y-\epsilon u$ with
+$\epsilon>0$ is then in $K$, excluding $Ru$ from $W$.
+\end{proof}
+
+Applied to Theorem~\ref{thm:four}, the lemma keeps the minimum ball
+and exactly its four contacts. All allowed frames are still blocked.
+The assertion about the matching and the two-part partition concerns
+only the finite set.
+
+\paragraph{Related examples.}
+Sager611 \cite[Section~2]{cyclic} gives a cyclically symmetric
+full-rank frame with strict wins on a matching, followed by a
+constant-width completion. The choice of frame is part of that example. Our emphasis is simultaneous
+failure across families of frames chosen after seeing the set.
+Neither theorem excludes arbitrary choices of all five vectors in
+$\R^4$, a broader question explored in \cite{power}.
+
+\paragraph{Contributions and scope.}
+Siyuan Li organized the project and set its goals and review criteria.
+OpenAI Codex with GPT models developed the constructions and proofs,
+wrote the paper and conducted the internal reviews. There has been no
+independent human verification. We make no claim of priority.
+
+\begin{thebibliography}{9}
+\bibitem{rule}
+Sager611,
+\href{https://github.com/Sager611/riemann/blob/88e6303c2ad28f8e8a725f2ae448793ba80cbdec/Borsuk/agents/borsuklift4/RULE.md}{\emph{Next rule: keep three contact normals, lift two scores independently}},
+GitHub repository \texttt{riemann}, revision \texttt{88e6303c} (2026).
+
+\bibitem{short}
+S. Li,
+\href{https://github.com/SatoriYoukai/borsuk-lifted-scores/blob/859d7cb48b660df5b385c02b9d074ce340e54332/main.pdf}{\emph{A 32-point obstruction to partitions by lifted affine scores in four dimensions}},
+GitHub repository \texttt{borsuk-lifted-scores}, revision
+\texttt{859d7cb4} (2026).
+
+\bibitem{hasan}
+M. Hasan, M. M. Hossain, A. L\'opez-Ortiz, S. Nusrat, S. A. Quader and N. Rahman,
+\href{https://arxiv.org/abs/1009.2252v1}{\emph{Some New Equiprojective Polyhedra}},
+arXiv:1009.2252v1 (2010).
+
+\bibitem{kkm}
+Sager611,
+\href{https://github.com/Sager611/riemann/blob/88e6303c2ad28f8e8a725f2ae448793ba80cbdec/Borsuk/agents/open5/KKM.md}{\emph{Theorem KKM --- fixed-frame rules with set-dependent offsets reduce to 10-point blocking sets}},
+GitHub repository \texttt{riemann}, revision \texttt{88e6303c} (2026).
+
+\bibitem{tol}
+A. Tolmachev,
+\href{https://raw.githubusercontent.com/OpenCombGeo/opencombgeo.github.io/202a570c696bcb33974e319f7ee670538c2690ce/preprints/diameter-clique-multiplicity-tangent-threshold.pdf}{\emph{The exact dimension threshold for unbounded clique matchings in diameter graphs}},
+OpenCombGeo preprint, 28 December 2026.
+
+\bibitem{pal}
+H. Martini, L. Montejano and D. Oliveros,
+\href{https://link.springer.com/chapter/10.1007/978-3-030-03868-7_7}{\emph{Complete and Reduced Convex Bodies}},
+in \emph{Bodies of Constant Width}, Springer, 2019, pp.~143--165.
+
+\bibitem{cyclic}
+Sager611,
+\href{https://github.com/Sager611/riemann/blob/eba53f71d15566c61955fa403f51a8283fa1015d/Borsuk/agents/borsukequi4/PROOF.md}{\emph{Three obstructions to a strict diameter from convex equipartition}},
+GitHub repository \texttt{riemann}, revision \texttt{eba53f71} (2026).
+
+\bibitem{power}
+Sager611,
+\href{https://github.com/Sager611/riemann/blob/eba53f71d15566c61955fa403f51a8283fa1015d/Borsuk/agents/borsukpower4/MAP.md}{\emph{All-affine five-cell minimax attack}},
+same repository and revision as \cite{cyclic}.
+\end{thebibliography}
+\end{document}

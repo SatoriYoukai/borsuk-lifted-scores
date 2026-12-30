@@ -10,6 +10,17 @@ For every squared radius strictly between 1/4 and 1/3, [one 32-point set](main.p
 
 The unit edges are disjoint. Their endpoints can be colored with two colors, and the four contacts are isolated. The general four-dimensional Borsuk problem remains open.
 
+## Continuous choices of the score vectors
+
+[Matching obstructions to affine partitions and continuous lifts](directions.pdf) · [Both theorems](directions.pdf#page=1) · [LaTeX](directions.tex)
+
+* **Any dimension d ≥ 4.** Fix a hyperplane through the origin. One finite set blocks every frame of d + 1 distinct score vectors whose pairwise differences make sufficiently small angles with that hyperplane. The distances between distinct vectors may shrink at different rates. The proof uses [margins proportional to each difference](directions.pdf#page=2).
+* **Four contacts in dimension four.** For every squared radius strictly between 1/4 and 1/3, the two bases can range independently over the convex hull of the four contacts **and their negatives**. Both lift magnitudes may be any positive real numbers. For each radius, one finite set defeats all these choices with any three contacts retained. It also defeats either lift with all four contacts retained. Separating the shared endpoints in [five odd cycles](directions.pdf#page=8) gives a matching for the case when both magnitudes approach zero.
+
+Each of these finite sets still splits into two smaller-diameter parts. In the second theorem we can choose a [completion of constant width one](directions.pdf#page=9) that preserves exactly the four contacts and hence the obstruction. The two-part conclusion is only for the finite sets.
+
+This companion uses a larger construction with no 32-point bound and requires no numerical certificate. The program below checks only the first paper. To reproduce the companion PDF with Tectonic 0.17.0, run `SOURCE_DATE_EPOCH=1798636500 tectonic directions.tex`.
+
 ## Checking the example
 
 Run `python -IBS -X utf8 verify.py` with Python 3.10 or later. The program uses only the standard library. It constructs [a rational example](main.pdf#page=4) with radius 57/100, checks the contact conditions, tests all 496 distances and checks all 4,400 comparisons with exact fractions. No input files, optimization or external data are needed.
